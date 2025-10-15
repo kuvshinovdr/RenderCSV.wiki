@@ -54,7 +54,7 @@ auto someIntegerFunction()
     -> std::unique_ptr<Reader>;
 ```
 
-* Внутри функции в инструкциях `if-else`, `for`, `while`, `do-while`, `switch` даже одна зависимая инструкция оформляется как блок, открывающая фигурная скобка ставится на той же строчке, что ключевое слово инструкции, если всё помещается на одной строчке (не слишком громоздко). Инструкция `else` ставится на одной строчке с закрывающей фигурной скобкой:
+* Внутри функции в инструкциях `if-else`, `for`, `while`, `do-while`, `switch`, `try-catch` даже одна зависимая инструкция оформляется как блок, открывающая фигурная скобка ставится на той же строчке, что ключевое слово инструкции, если всё помещается на одной строчке (не слишком громоздко). Инструкция `else` ставится на одной строчке с закрывающей фигурной скобкой:
 
 ```cpp
 if (someCondition()) { // в блоке, даже если одна инструкция
@@ -90,3 +90,9 @@ struct Vec2
     return sqrt(dx * dx + dy * dy); // оптимизация на скорость, не на надёжность
 }
 ```
+
+Другое
+------
+
+* Использовать `using A = T` вместо `typedef T A`.
+* Не передавать в/из функций массивы по явному указателю, заменять [на std::span](https://cppreference.com/w/cpp/container/span.html), [std::array](https://cppreference.com/w/cpp/container/array.html), [std::vector](https://cppreference.com/w/cpp/container/vector.html), [std::string_view](https://cppreference.com/w/cpp/string/basic_string_view.html) (вместо char const*) — исключением может быть C API, но у нас это не предполагается.
