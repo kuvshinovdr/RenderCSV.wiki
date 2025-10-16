@@ -94,5 +94,6 @@ struct Vec2
 Другое
 ------
 
+* Кодировка файлов исходного кода: UTF-8.
 * Использовать `using A = T` вместо `typedef T A`.
-* Не передавать в/из функций массивы по явному указателю, заменять [на std::span](https://cppreference.com/w/cpp/container/span.html), [std::array](https://cppreference.com/w/cpp/container/array.html), [std::vector](https://cppreference.com/w/cpp/container/vector.html), [std::string_view](https://cppreference.com/w/cpp/string/basic_string_view.html) (вместо char const*) — исключением может быть C API, но у нас это не предполагается.
+* Не передавать в/из функций массивы по явному указателю, заменять [на std::span](https://cppreference.com/w/cpp/container/span.html), [std::array](https://cppreference.com/w/cpp/container/array.html), [std::vector](https://cppreference.com/w/cpp/container/vector.html), [std::string_view](https://cppreference.com/w/cpp/string/basic_string_view.html) (вместо char const*), [std::string](https://cppreference.com/w/cpp/string/basic_string.html) — исключением может быть C API, но у нас это не предполагается.
