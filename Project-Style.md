@@ -11,6 +11,28 @@
 
 Код должен читаться легко и не должен удивлять.
 
+Файлы
+-----
+
+* Кодировка файлов исходного кода: UTF-8.
+* В начале файла стоит документирующий комментарий с его названием вроде ```/// @file  some_file.cpp```.
+* Общая структура заголовочного файла имеет вид (страж включения содержит в себе имя файла):
+
+```cpp
+/// @file  some_file.hpp
+/// @brief Краткое описание функционала в данном файле.
+#ifndef RENDER_CSV_SOME_FILE_HPP_INCLUDED
+#define RENDER_CSV_SOME_FILE_HPP_INCLUDED
+
+namespace render_csv
+{
+    // Экспортируемые объявления.
+}
+
+#endif//RENDER_CSV_SOME_FILE_HPP_INCLUDED
+```
+
+
 Отступы и ширина строки
 -----------------------
 
@@ -64,6 +86,9 @@ if (someCondition()) { // в блоке, даже если одна инстру
 }
 ```
 
+* Если функция не принадлежит модулю, не является main, не экспортируется через заголовочный файл, а относится к внутренней реализации, то она должна быть static или находиться внутри анонимного пространства имён.
+* Если класс не принадлежит модулю и не экспортируется через заголовочный файл, а относится к внутренней реализации, то он должен быть помещён в анонимное пространство имён.
+
 Поля и переменные
 -----------------
 
@@ -94,6 +119,5 @@ struct Vec2
 Другое
 ------
 
-* Кодировка файлов исходного кода: UTF-8.
 * Использовать `using A = T` вместо `typedef T A`.
 * Не передавать в/из функций массивы по явному указателю, заменять [на std::span](https://cppreference.com/w/cpp/container/span.html), [std::array](https://cppreference.com/w/cpp/container/array.html), [std::vector](https://cppreference.com/w/cpp/container/vector.html), [std::string_view](https://cppreference.com/w/cpp/string/basic_string_view.html) (вместо char const*), [std::string](https://cppreference.com/w/cpp/string/basic_string.html) — исключением может быть C API, но у нас это не предполагается.
