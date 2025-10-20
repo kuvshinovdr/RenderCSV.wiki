@@ -69,5 +69,20 @@ C++ унаследовал эту "схему", но разрешил связы
 - **lvalue** — все glvalue за исключением xvalue;
 - **prvalue** (pure rvalue) — подвыражение, вычисляющее операнд встроенного оператора (нет "результирующего объекта") или инициализирующее объект (есть "результирующий объект").
 
-Таким образом, glvalue = lvalue ∪ xvalue, rvalue = prvalue ∪ xvalue, xvalue = glvalue ∩ rvalue.
+Таким образом, glvalue = lvalue ∪ xvalue, rvalue = prvalue ∪ xvalue, xvalue = glvalue ∩ rvalue и могут быть lvalue, которые, тем не менее, не могут стоять слева в присваивании (константы).
+
+Примеры:
+
+```cpp
+constexpr int Answer = 42; // 42 -- prvalue, Answer -- lvalue
+
+[[nodiscard]] auto makeMatrix(int rows, int cols)
+    -> std::vector<std::vector<double>>
+{
+    std::vector result(rows); // result и rows -- lvalue, но (rows) или +rows станет prvalue
+    for (auto& row: result) { // row -- lvalue-ссылка
+        row.resize(cols);
+    return result; // теперь result -- xvalue
+}
+```
 
