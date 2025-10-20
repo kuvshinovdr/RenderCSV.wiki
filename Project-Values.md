@@ -76,12 +76,12 @@ C++ унаследовал эту "схему", но разрешил связы
 ```cpp
 constexpr int Answer = 42; // 42 -- prvalue, Answer -- lvalue
 
-[[nodiscard]] auto makeMatrix(int rows, int cols)
+[[nodiscard]] auto makeMatrix(int rows, int cols, double value = 0.)
     -> std::vector<std::vector<double>>
 {
     std::vector<std::vector<double>> result(rows); // result и rows -- lvalue, но (rows) или +rows станет prvalue
     for (auto& row: result) { // row -- lvalue-ссылка
-        row.resize(cols);
+        row.resize(cols, value);
     return result; // теперь result -- xvalue
 }
 ```
