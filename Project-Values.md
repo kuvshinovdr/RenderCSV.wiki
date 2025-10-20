@@ -79,10 +79,19 @@ constexpr int Answer = 42; // 42 -- prvalue, Answer -- lvalue
 [[nodiscard]] auto makeMatrix(int rows, int cols)
     -> std::vector<std::vector<double>>
 {
-    std::vector result(rows); // result и rows -- lvalue, но (rows) или +rows станет prvalue
+    std::vector<std::vector<double>> result(rows); // result и rows -- lvalue, но (rows) или +rows станет prvalue
     for (auto& row: result) { // row -- lvalue-ссылка
         row.resize(cols);
     return result; // теперь result -- xvalue
 }
 ```
 
+Альтернативная версия функции makeMatrix, в return которой стоит prvalue:
+
+```cpp
+[[nodiscard]] auto makeMatrix(int rows, int cols, double value = 0.)
+    -> std::vector<std::vector<double>>
+{
+    return std::vector(rows, std::vector(cols, value)); // std::vector(cols, value) тоже prvalue
+}
+```
