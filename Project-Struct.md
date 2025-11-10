@@ -31,15 +31,15 @@ auto curDoc = newDocument("New Document", "Unknown author");
 ```cpp
 struct NewDocumentParams
 {
-    std::string_view title;
-    std::string_view author;
-    Document::Format format = Document::Format::PlainText;
+    std::string_view title  { "Unknown title"sv  };
+    std::string_view author { "Unknown author"sv };
+    Document::Format format { Document::Format::PlainText };
 };
 
 [[nodiscard]] auto newDocument(NewDocumentParams)
     -> std::unique_ptr<Document>;
 
 // Вызов:
-auto curDoc = newDocument({.title = "New Document", .author = "Unknown author"});
-// Перепутать параметры уже невозможно.
+auto curDoc = newDocument({.title = "New Document", .author = "No author"});
+// Теперь перепутать параметры невозможно.
 ```
